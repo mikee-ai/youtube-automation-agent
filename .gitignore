@@ -1,0 +1,32 @@
+# OAuth credentials and tokens
+client_secrets.json
+token.pickle
+*.pickle
+
+# Generated files
+youtube_schedule.json
+youtube_videos_metadata.json
+
+# Logs
+*.log
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
