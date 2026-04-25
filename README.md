@@ -21,7 +21,9 @@ This AI agent automatically:
 
 - `youtube_automation_agent.py` - Main agent script
 - `youtube_agent_requirements.txt` - Python dependencies
-- `deploy_youtube_agent.sh` - One-click deployment script
+- `deploy_youtube_agent.sh` - One-click VPS deployment script
+- `deploy_home.sh` - Deploy to home machine (192.168.x.x)
+- `manage_home.sh` - Manage agent on home machine (start/stop/logs/ssh)
 - `YOUTUBE_AGENT_SETUP_GUIDE.md` - Complete setup instructions
 
 ---
@@ -61,6 +63,42 @@ python3 youtube_automation_agent.py
 ```
 
 Follow the OAuth flow, then confirm to schedule all videos!
+
+### Deploy to Home Machine
+
+```bash
+# Set up SSH key auth (recommended, one-time)
+ssh-copy-id mikee@192.168.0.95
+
+# Make scripts executable
+chmod +x deploy_home.sh manage_home.sh
+
+# Deploy agent to home machine
+./deploy_home.sh
+
+# Upload OAuth credentials
+./manage_home.sh upload-creds /path/to/client_secrets.json
+
+# SSH in for initial auth
+./manage_home.sh ssh
+cd ~/youtube_agent
+./venv/bin/python3 youtube_automation_agent.py
+
+# Start the service
+./manage_home.sh start
+
+# View live logs
+./manage_home.sh logs
+```
+
+If you don't have SSH keys set up, use password fallback:
+
+```bash
+export SSH_PASSWORD='your-password'
+./deploy_home.sh
+```
+
+Run `./manage_home.sh help` for all available commands.
 
 ---
 
